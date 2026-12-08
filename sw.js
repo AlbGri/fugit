@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fugit-v34';
+const CACHE_NAME = 'fugit-v35';
 const urlsToCache = [
     './',
     './index.html',
@@ -35,7 +35,8 @@ self.addEventListener('install', event => {
     self.skipWaiting();
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(urlsToCache))
+            // 'reload' salta la cache HTTP del telefono, che potrebbe avere i file della versione prima
+            .then(cache => cache.addAll(urlsToCache.map(url => new Request(url, { cache: 'reload' }))))
     );
 });
 

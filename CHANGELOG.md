@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.9.1] - 2026-12-08
+
+- Quando arriva una versione nuova, l'app scarica di nuovo tutti i suoi file invece di riusare quelli già salvati sul telefono, così non si mescolano file della versione nuova e di quella vecchia
+
+---
+
 ## [2.9.0] - 2026-12-08
 
 - Gli account usano un indirizzo interno su un dominio dell'app. Per chi la usa non cambia nulla: si entra con lo stesso alias e la stessa password
