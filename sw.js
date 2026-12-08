@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fugit-v33';
+const CACHE_NAME = 'fugit-v34';
 const urlsToCache = [
     './',
     './index.html',

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.9.0] - 2026-12-08
+
+- Gli account usano un indirizzo interno su un dominio dell'app. Per chi la usa non cambia nulla: si entra con lo stesso alias e la stessa password
+
+---
+
 ## [2.8.4] - 2026-11-24
 
 - Le icone del menu, del calendario, della Pausa Pranzo e dei messaggi sono disegnate dall'app al posto delle emoji e appaiono uguali su ogni telefono

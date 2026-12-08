@@ -4,7 +4,7 @@
  *
  * CONCETTO: email sintetiche
  * Supabase Auth richiede un'email per registrarsi/accedere.
- * Noi generiamo automaticamente alias@orari-ufficio.app
+ * Noi generiamo automaticamente alias@utenti.albgri.com
  * così l'utente digita solo alias + password.
  *
  * CONCETTO: profilo + approvazione
@@ -22,10 +22,10 @@ const Auth = (() => {
 
     /**
      * Converte un alias nel formato email sintetica
-     * "Pippo" -> "pippo@orari-ufficio.app"
+     * "Pippo" -> "pippo@utenti.albgri.com"
      */
-    function _aliasToEmail(alias) {
-        return alias.toLowerCase().trim() + '@' + SupabaseConfig.EMAIL_DOMAIN;
+    function _aliasToEmail(alias, dominio = SupabaseConfig.EMAIL_DOMAIN) {
+        return alias.toLowerCase().trim() + '@' + dominio;
     }
 
     /**
@@ -100,14 +100,20 @@ const Auth = (() => {
      * @returns {{ ok: boolean, approvato?: boolean, profilo?: object, errore?: string }}
      */
     async function login(alias, password) {
-        const email = _aliasToEmail(alias.trim());
-
         // signInWithPassword() verifica email+password
         // Se corretti, crea una sessione (token salvato in localStorage da Supabase)
-        const { error } = await _supabase.auth.signInWithPassword({
-            email: email,
+        let { error } = await _supabase.auth.signInWithPassword({
+            email: _aliasToEmail(alias),
             password: password
         });
+
+        // Account non ancora spostati sul dominio nuovo
+        if (error) {
+            ({ error } = await _supabase.auth.signInWithPassword({
+                email: _aliasToEmail(alias, SupabaseConfig.OLD_EMAIL_DOMAIN),
+                password: password
+            }));
+        }
 
         if (error) {
             return { ok: false, errore: 'Alias o password non validi.' };
